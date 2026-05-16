@@ -136,7 +136,7 @@ calculate_change <- function(data, analysis_vars, weight_var, est_type, lag_peri
 
   # Calculate change and keep lag period estimates
   data <- data %>%
-    group_by(across(all_of(analysis_vars))) %>%
+    group_by(across(all_of(group_vars))) %>%
     dplyr::mutate(
       across(all_of(lag_cols),
         ~ dplyr::lag(.x, lag_period),
@@ -212,12 +212,10 @@ calculate_difference <- function(
   }
     .lfs_sub("Calculating differences")
 
-  #Converts string input for comparison categories to numeric vector
-  comparison_categories <- comparison_categories %>%
-    str_replace_all("[[:space:]]+", "") %>% 
-    str_replace_all("\"", "") %>% 
-    str_split(",", simplify = TRUE) %>% 
-    as.numeric()
+  # Converts string or vector input for comparison categories to numeric vector
+  comparison_categories <- as.numeric(
+    strsplit(gsub('[[:space:]]|"', "", paste(comparison_categories, collapse = ",")), ",")[[1]]
+  )
 
   # Ratio columns
   prop_col <- paste0(weight_var, "_ratio")
@@ -436,7 +434,6 @@ calculate_moving_avg <- function(data, group_vars, value_cols, periods, filter_m
 #' @importFrom tidyr complete nesting
 #' @importFrom rlang syms
 #' @importFrom stats setNames
-#' @importFrom utils str
 #' @importFrom lubridate is.Date
 #'
 #' @export

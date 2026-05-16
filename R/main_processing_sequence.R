@@ -14,9 +14,7 @@ process_lfs_data <- function(lfs_config_list) {
   # =========================================================================
   
   # Start timer
-  if (requireNamespace("tictoc", quietly = TRUE)) {
-    tictoc::tic()
-  }
+  tictoc::tic()
   
   # Validate required parameters
   if (missing(lfs_config_list)) {
@@ -251,8 +249,8 @@ process_lfs_data <- function(lfs_config_list) {
         est_data,
         lfs_config_list$analysis_vars,
         lfs_config_list$weight_var,
-        estimate$est_type,
-        estimate,
+        est_config$est_type,
+        est_config,
         lfs_config_list$comparison_variable,
         lfs_config_list$comparison_categories
       )
