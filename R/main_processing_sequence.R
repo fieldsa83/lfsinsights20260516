@@ -181,7 +181,7 @@ process_lfs_data <- function(lfs_config_list) {
   value_cols <- grep(weight_var, names(est_data), value = TRUE)
   
   # 1. Complete combinations
-  est_data <- complete_combinations(est_data, lfs_config_list$analysis_vars, lfs_config_list$weight_var)
+  est_data <- complete_combinations(est_data, analysis_vars, lfs_config_list$weight_var)
   
   # 2. Include marginal totals if requested
   if (!is.null(lfs_config_list$include_marginals) && lfs_config_list$include_marginals) {
