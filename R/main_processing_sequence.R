@@ -244,13 +244,12 @@ process_lfs_data <- function(lfs_config_list) {
     }
 
   # 8. Calculate difference between two categories for comparison variable if requested
-  if (!is.null(lfs_config_list$calculate_difference) && lfs_config_list$calculate_difference) {
+  if (isTRUE(lfs_config_list$calculate_difference) &&
+      est_config$est_type %in% c("ratio", "ratio_distribution")) {
       est_data <- calculate_difference(
         est_data,
         lfs_config_list$analysis_vars,
         lfs_config_list$weight_var,
-        est_config$est_type,
-        est_config,
         lfs_config_list$comparison_variable,
         lfs_config_list$comparison_categories
       )
