@@ -604,6 +604,8 @@ calculate_bootstrap_variance <- function(data, est_type, weight_var, is_change =
     dplyr::mutate(
       # A. Bootstrap Standard Deviation (SD)
       # Formula: sqrt( (N-1)/N * sum((x_i - mean)^2) ) -> approximated by var() logic
+      # Alternative (StatCan LFS methodology — centers on full-weight estimate, not bootstrap mean):
+      #   sqrt(mean((c_across(all_of(bw_vars)) - .data[[main_var_to_use]])^2, na.rm = TRUE))
       bs_sd = sqrt(((length(bw_vars) - 1) *
                       stats::var(dplyr::c_across(dplyr::all_of(bw_vars)), na.rm = TRUE) /
                       length(bw_vars))),
