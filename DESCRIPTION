@@ -25,4 +25,3 @@ Imports:
     tictoc,
     plotly
 Suggests:
-    rstudioapi

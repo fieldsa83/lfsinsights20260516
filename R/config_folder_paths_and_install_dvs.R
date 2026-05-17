@@ -289,22 +289,12 @@ load_custom_dvs <- function() {
 #' Open custom derived variables file
 #'
 #' @description
-#' Opens the `custom_dvs.R` file in the user's default text editor.
-#' If running in RStudio, it will open in the RStudio source editor.
+#' Opens the `custom_dvs.R` file for editing.
 #' If the file doesn't exist, it will be created with default content.
 #'
 #' @return None
 #' @export
 open_custom_dvs <- function() {
-  # Ensure the file exists
-  create_custom_dvs_file() # Create the file if it doesn't exist
-
-  # Open the file in the appropriate editor
-  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
-    # Open in RStudio source editor
-    rstudioapi::navigateToFile(custom_dvs_file)
-  } else {
-    # Open in the system's default editor
-    utils::file.edit(custom_dvs_file)
-  }
+  create_custom_dvs_file()
+  utils::file.edit(custom_dvs_file)
 }
