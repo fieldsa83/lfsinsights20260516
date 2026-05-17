@@ -199,8 +199,8 @@ create_custom_dvs_file <- function() {
     # Default content for the custom_dvs.R file
     custom_dvs_content <- '# Custom Derived Variables - function returns a data frame with custom DVs added.
 
-# Load tidyverse quietly prior to run
-suppressWarnings(suppressPackageStartupMessages(library(tidyverse)))
+# Load dplyr quietly prior to run
+suppressWarnings(suppressPackageStartupMessages(library(dplyr)))
 
 ### Enter your custom derived variables within the function below ###
 custom_dvs <- function(data) {
