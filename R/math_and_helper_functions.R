@@ -107,8 +107,11 @@ calculate_ratio <- function(data, is_percent = TRUE, decimals = 1, weight_var = 
 #' Calculate period-over-period changes for specified columns
 #'
 #' @param data Data frame containing time series data
-#' @param analysis_vars  Character vector of grouping variables
+#' @param analysis_vars Character vector of grouping variables
+#' @param weight_var Base weight variable name (e.g. `"FINALWT"`)
+#' @param est_type Type of estimate: `"sum"` or `"ratio"`
 #' @param lag_period Number of periods to lag
+#' @param is_percent Logical. Whether the estimate is a percent (affects change label)
 #' @param calculate_percent Whether to calculate percent change
 #' @return Data frame with added change columns
 #' @export
