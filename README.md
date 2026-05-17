@@ -17,13 +17,11 @@ library(lfsinsights)
 ```
 
 
-## 🚀 Live Application
+## 🚀 Start here: LFS Table Configurator
 
-Click the link below to access and use the LFS Table Configurator:
+Configure your table visually and copy the generated R code into your script — no syntax required.
 
-**[Launch LFS Configurator](https://clmi-cimt.pages.cloud.statcan.ca/clmi-insights/lfsinsights/index.html)**
-
-Or visit: https://clmi-cimt.pages.cloud.statcan.ca/clmi-insights/lfsinsights/index.html
+**[Launch Configurator →](https://clmi-cimt.pages.cloud.statcan.ca/clmi-insights/lfsinsights/index.html)**
 
 ## Basic usage
 
@@ -227,27 +225,27 @@ df_result <- lfs_table(
 
 The package includes standardized plotting functions that use `plotly` to automatically handle formatting, source annotations, and responsive layouts.
 
-```r
-library(lfsinsights)
+The examples below are standalone — replace `df_result` with your own output and adjust the `y` column name to match your estimate type (`FINALWT_sum` for weighted counts, `FINALWT_ratio` for rates and percentages).
 
-# Generate a formatted line chart for the unemployment rate
+```r
+# Line chart — typical use case for a weighted sum over time
 lfs_plotly_line(
   data = df_result,
   x = "DATE",
-  y = "FINALWT_ratio",
+  y = "FINALWT_sum",
   color = "GENDER",
-  title = "Unemployment Rate by Gender",
-  subtitle = "Monthly rates, seasonally adjusted",
-  y_title = "Percentage (%)"
+  title = "Employment by Gender",
+  subtitle = "Monthly estimates",
+  y_title = "Number of persons"
 )
 
-# Generate a formatted bar chart
+# Bar chart — typical use case for a ratio or rate
 lfs_plotly_bar(
   data = df_result,
   x = "DATE",
-  y = "FINALWT_sum",
+  y = "FINALWT_ratio",
   color = "PROV",
-  title = "Employment Levels by Province"
+  title = "Unemployment Rate by Province"
 )
 ```
 
