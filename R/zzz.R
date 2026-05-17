@@ -144,10 +144,7 @@ NULL
   text   <- cli::col_blue(title)
   cli::cli_verbatim(paste0(marker, "  ", text))
 
-  # Thin underline beneath the title, aligned under the title text.
-  # Three-space indent to clear the chevron + two-space gap.
-  #underline <- strrep("\u2500", nchar(title))   # ─ × len(title)
-  underline <- strrep("\u2500", 25)   # ─ × len(title)
+  underline <- strrep("\u2500", 25)
   cli::cli_verbatim(paste0("   ", purple(underline)))
 }
 
@@ -167,7 +164,7 @@ NULL
   marker <- cli::col_green("\u2714")
   cli::cli_verbatim(paste0(marker, "  ", cli::col_blue(msg)))
 
-  underline <- strrep("\u2500", 25)   # ─ × len(title)
+  underline <- strrep("\u2500", 25)
     purple <- cli::make_ansi_style("#b8a4d4", bg = FALSE)
   cli::cli_verbatim(paste0("   ", purple(underline)))
   cli::cli_verbatim(" ")

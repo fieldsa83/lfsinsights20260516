@@ -24,4 +24,3 @@ Imports:
     purrr,
     tictoc,
     plotly
-Suggests:
