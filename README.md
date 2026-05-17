@@ -234,7 +234,7 @@ library(lfsinsights)
 lfs_plotly_line(
   data = df_result,
   x = "DATE",
-  y = "Unemployment",
+  y = "FINALWT_ratio",
   color = "GENDER",
   title = "Unemployment Rate by Gender",
   subtitle = "Monthly rates, seasonally adjusted",
@@ -245,7 +245,7 @@ lfs_plotly_line(
 lfs_plotly_bar(
   data = df_result,
   x = "DATE",
-  y = "Employment",
+  y = "FINALWT_sum",
   color = "PROV",
   title = "Employment Levels by Province"
 )
