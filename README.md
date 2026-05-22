@@ -1,11 +1,15 @@
 # lfsinsights
 
-An R package for processing and estimating Labour Force Survey (LFS) microdata. Supports weighted counts, ratios, moving averages, period-over-period change, bootstrap variance, and more — across one or multiple estimates in a single pass.
+An R package for processing and estimating Labour Force Survey (LFS) microdata. 
+
+The lfs_table() function supports weighted counts, ratios, moving averages, period-over-period change, bootstrap variance, and more. Can run across one or multiple estimates in a single pass. Can read in supplemental files such as TABS+, LMI, DLMI, etc.
+
+Additional functions such as lfs_microdata() outputs microdata records as specified, while lfs_plotly_line() and lfs_plotly_bar() will output standardized charts.
 
 ## Installation
 
 ```r
-# Install the remotes package if needed
+# Install the 'remotes' package if needed
 install.packages("remotes")
 
 # Install lfsinsights
@@ -16,30 +20,25 @@ library(lfsinsights)
 ```
 
 
-## 🚀 Start here: LFS Table Configurator
+## Get started with the LFS Table Configurator
 
 Configure your table visually and copy the generated R code into your script — no syntax required.
 
-**[Launch Configurator →](https://clmi-cimt.pages.cloud.statcan.ca/clmi-insights/lfsinsights/index.html)**
+🚀 **[Launch Configurator](https://clmi-cimt.pages.cloud.statcan.ca/clmi-insights/lfsinsights/index.html)**
 
 
-## Basic usage
+## Basic usage for a summary table
 
 ```r
-# Unemployment rate by province and gender, January–April 2025
+# Employment count by province and gender (by default uses FINALWT)
 df_result <- lfs_table(
-  start_date = "2025-01-01",
-  end_date   = "2025-04-01",
-  analysis_vars = "PROV, GENDER",
-  estimates = list(
-    list(
-      est_type          = "ratio",
-      ratio_numerator   = "UNEMPLOYED",
-      ratio_denominator = "LABOURFORCE",
-      ratio_type        = "percent",
-      ratio_decimals    = 1
-    )
-  )
+  # Date configuration
+  start_date    = "2025-01-01",
+  end_date      = "2025-04-01",
+  
+  # Analysis parameters  
+  filter_condition = "AGE>=15 & LFSSTAT %in% c(1,2)",
+  analysis_vars = "PROV, GENDER"
 )
 ```
 
@@ -89,34 +88,23 @@ graph TD
 ```
 
 
-## Examples
-
-### Summary table — single estimate
-
-```r
-# Employment count by province and gender
-df_result <- lfs_table(
-  start_date    = "2025-01-01",
-  end_date      = "2025-04-01",
-  analysis_vars = "PROV, GENDER",
-  estimates = list(
-    list(
-      est_name   = "Employment",
-      est_type   = "sum",
-      est_filter = "EMPLOYED == 1"
-    )
-  )
-)
-```
+## Other Examples of outputs
 
 ### Summary table — multiple estimates with change
 
 ```r
 # Employment count and unemployment rate by province, with month-over-month change
 df_result <- lfs_table(
+
+  # Date configuration
   start_date    = "2025-01-01",
   end_date      = "2025-06-01",
+  
+  # Analysis parameters  
   analysis_vars = "PROV, GENDER",
+  filter_condition = "AGE >= 15 & !is.na(LFSSTAT)",
+  
+  # Estimates configuration
   estimates = list(
     list(
       est_name   = "Employment",
@@ -132,19 +120,62 @@ df_result <- lfs_table(
       ratio_decimals    = 1
     )
   ),
+  
+  # Calculate change
   calculate_change = TRUE,
   lag_period       = 1
 )
 ```
 
+```r
+# Calculate year-over-year, three-month moving average change for VISMIN unemployment rates with bootstrap weights and variance
+df_result <- lfs_table(
+  # Date configuration
+  start_date = "2024-04-01",
+  end_date = "2025-04-01",
+  moving_avg = 3,
+  filter_months = "4",
+  
+  # Analysis parameters    
+  filter_condition = "AGE >= 15 & !is.na(LFSSTAT)",
+  analysis_vars = "PROV, GENDER, VISMIN",
+  weight_var = "IVMWT", # Note: weight specified
+  
+  # Estimates configuration
+  estimates = list(
+    list(
+      est_type = "ratio",
+      ratio_numerator = "UNEMPLOYED",
+      ratio_denominator = "LABOURFORCE",
+      ratio_type = "percent",
+      ratio_decimals = 1
+    )
+  ),
+  
+  # Data sources
+  bootstraps = TRUE,
+  
+  # Processing options
+  add_custom_dvs = TRUE,
+  add_labels = TRUE,
+  language = "EN",
+  include_marginals = TRUE,
+  weight_rounding = 100,
+  add_suppression_flag = FALSE,
+  calculate_change = TRUE,
+  lag_period = 1
+)
+
+```
+
 ### Microdata
 
 ```r
-# Load individual records for employed people aged 25-54
+# Load all microdata records for given month (specyfing in-scope filter)
 microdata <- lfs_microdata(
   start_date      = "2025-01-01",
   end_date        = "2025-03-01",
-  filter_condition = "AGE >= 25 & AGE <= 54 & EMPLOYED == 1"
+  filter_condition = "AGE >= 15 & !is.na(LFSSTAT)"
 )
 ```
 
@@ -239,12 +270,12 @@ df_result <- lfs_table(
   ),
 
   # Data sources
-  bootstraps     = TRUE,   # Include bootstrap weights for variance estimation
-  tabs_plus      = FALSE,  # Include TABS Plus variables
+  bootstraps      = TRUE,   # Include bootstrap weights for variance estimation
+  tabs_plus       = FALSE,  # Include TABS Plus variables
+  north           = FALSE,  # Include territories (Nunavut, N.W.T., Yukon)
   supplement_lmi  = FALSE, # LMI monthly supplement (from January 2022)
   supplement_lmsi = FALSE, # LMSI quarterly supplement (from July 2022)
   supplement_dlmi = FALSE, # DLMI annual disability supplement (from 2022)
-  north          = FALSE,  # Include territories (Nunavut, N.W.T., Yukon)
 
   # Processing options
   add_custom_dvs     = TRUE,   # Apply custom derived variables (custom_dvs.R)
